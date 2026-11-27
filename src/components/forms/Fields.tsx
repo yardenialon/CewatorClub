@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useFormStatus } from "react-dom";
-import { CONSENT_MARKETING_TEXT } from "@/lib/validation";
+import { CONSENT_MARKETING_TEXT } from "@/lib/consent";
 
 export function Field({
   name,

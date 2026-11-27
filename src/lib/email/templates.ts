@@ -153,7 +153,7 @@ export function waitlistAddedEmail(story: Story, entry: WaitlistEntry, position:
         label(story) +
         h1("אתם ברשימת ההמתנה") +
         rule +
-        p(`${esc(entry.name)}, כל המקומות לערב הזה הוזמנו כרגע.`) +
+        p(`${esc(entry.name)}, אין כרגע מספיק מקומות פנויים לכל הקבוצה שלכם.`) +
         p(
           `רשמנו אתכם לרשימת ההמתנה (${esc(guestsPhrase(entry.party_size))}), מקום ${ltr(String(position))} בתור. אם יתפנה מקום לכל הקבוצה, נשלח לכם מייל עם פרטי התשלום ונשמור לכם את המקומות לזמן מוגבל.`,
         ) +

@@ -49,7 +49,7 @@ export function RegisterForm({
         <Divider />
         <h3 className="text-2xl md:text-3xl">אתם ברשימת ההמתנה</h3>
         <p className="max-w-md text-ink-muted">
-          כל המקומות לערב הזה הוזמנו כרגע. רשמנו אתכם
+          אין כרגע מספיק מקומות לכל הקבוצה, אז רשמנו אתכם לרשימת ההמתנה
           {state.position > 0 && (
             <>
               {" "}

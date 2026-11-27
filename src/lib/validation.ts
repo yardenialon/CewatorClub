@@ -1,9 +1,7 @@
 import { z } from "zod";
 import { normalizeIsraeliPhone } from "./phone";
 
-/** Exact consent wording. Stored with every submission. */
-export const CONSENT_TERMS_TEXT = "קראתי ואני מסכים/ה לתנאי השימוש ולמדיניות הפרטיות";
-export const CONSENT_MARKETING_TEXT = "אשמח לקבל עדכונים על ערבים חדשים בוואטסאפ, ב-SMS ובאימייל";
+export { CONSENT_MARKETING_TEXT, CONSENT_TERMS_TEXT } from "./consent";
 
 const name = z
   .string()
@@ -14,6 +12,7 @@ const name = z
 const phone = z
   .string()
   .trim()
+  .min(1, "נא לכתוב מספר טלפון")
   .transform((v, ctx) => {
     const n = normalizeIsraeliPhone(v);
     if (!n) {
@@ -23,7 +22,7 @@ const phone = z
     return n;
   });
 
-const email = z.string().trim().toLowerCase().pipe(z.email("כתובת האימייל לא נראית תקינה")).pipe(z.string().max(160));
+const email = z.string().trim().toLowerCase().min(1, "נא לכתוב כתובת אימייל").pipe(z.email("כתובת האימייל לא נראית תקינה")).pipe(z.string().max(160));
 
 const checkbox = z
   .union([z.literal("on"), z.literal("true"), z.literal("")])

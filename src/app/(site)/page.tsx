@@ -39,7 +39,7 @@ export default async function HomePage() {
             )}
           </Doorway>
         </div>
-        <div className="fade-in-late relative mt-8 flex flex-col items-center">
+        <div className="relative mt-8 flex flex-col items-center">
           <h1 className="sr-only">PNIMA · כל ערב, סיפור אחר</h1>
           <p className="wordmark ltr text-4xl text-ink sm:text-5xl" aria-hidden="true">
             PNIMA

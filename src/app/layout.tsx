@@ -6,7 +6,7 @@ import "./globals.css";
 const frank = Frank_Ruhl_Libre({
   variable: "--font-frank",
   subsets: ["hebrew", "latin"],
-  weight: ["500", "700"],
+  weight: ["500"],
   display: "swap",
 });
 
@@ -20,7 +20,9 @@ const assistant = Assistant({
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["500"],
+  // Only used for the wordmark: keep it off the critical path.
+  preload: false,
   display: "swap",
 });
 

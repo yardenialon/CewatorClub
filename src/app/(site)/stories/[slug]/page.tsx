@@ -49,7 +49,7 @@ export default async function StoryPage({ params }: Props) {
       {/* ── The invitation ── */}
       <section id="story-hero" className="frame mx-auto max-w-6xl px-6 pb-16 pt-8 sm:px-10 md:pb-24 md:pt-14">
         <div className="grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-16">
-          <div className="fade-in order-2 md:order-1">
+          <div className="order-2 md:order-1">
             {label}
             <div className="mt-4">
               <StoryHeading guest={story.guest_name} title={story.title} level="h1" size="lg" />

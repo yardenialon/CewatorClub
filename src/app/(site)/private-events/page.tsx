@@ -16,7 +16,7 @@ export default function PrivateEventsPage() {
     <>
       <section className="frame mx-auto max-w-6xl px-6 pb-16 pt-8 sm:px-10 md:pt-14">
         <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
-          <div className="fade-in order-2 md:order-1">
+          <div className="order-2 md:order-1">
             <p className="story-label">אירוע פרטי · ימי חמישי</p>
             <h1 className="mt-3 text-5xl sm:text-6xl md:text-7xl">חמישי שלכם</h1>
             <p className="mt-6 max-w-lg text-[1.15rem] text-ink/90">
