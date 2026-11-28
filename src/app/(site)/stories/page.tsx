@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Divider, StoryLabel } from "@/components/brand/Brand";
 import { ArchIllustration } from "@/components/brand/Illustration";
-import { FeatureStoryCard, StoryRow } from "@/components/story/StoryCard";
+import { StoryIndex } from "@/components/home/StoryIndex";
 import { formatDateLong } from "@/lib/format";
 import { listPastPublic, listUpcomingPublic } from "@/lib/stories";
 
@@ -32,14 +32,27 @@ export default async function StoriesPage() {
             </Link>
           </div>
         ) : (
-          <div className="grid items-start gap-12 md:grid-cols-2 md:gap-16">
-            <FeatureStoryCard item={upcoming[0]} />
-            <div className="md:pt-10">
-              {upcoming.slice(1).map((item) => (
-                <StoryRow key={item.story.id} item={item} />
-              ))}
-            </div>
-          </div>
+          <StoryIndex
+            items={upcoming.map(({ story, seats, state }) => ({
+              story: {
+                id: story.id,
+                slug: story.slug,
+                number: story.number,
+                title: story.title,
+                guest_name: story.guest_name,
+                category_label: story.category_label,
+                date: story.date,
+                price_ils: story.price_ils,
+                included: story.included,
+                image: story.image,
+                image_position: story.image_position,
+                image_alt: story.image_alt,
+                illustration: story.illustration,
+              },
+              seats: { free: seats.free, capacity: seats.capacity },
+              state,
+            }))}
+          />
         )}
       </section>
 
@@ -54,7 +67,7 @@ export default async function StoriesPage() {
           <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
             {past.map((s) => (
               <li key={s.id} className="text-center">
-                <ArchIllustration name={s.illustration} image={s.image} className="mx-auto h-40 w-28 opacity-80" />
+                <ArchIllustration name={s.illustration} image={s.image} position={s.image_position} alt={s.image_alt ?? ""} className="mx-auto h-40 w-28 opacity-80" />
                 <StoryLabel number={s.number} category={s.category_label} className="mt-4 text-[0.75rem]" />
                 <h3 className="mt-1 text-xl">
                   <Link href={`/stories/${s.slug}`} className="hover:text-gold-bright">

@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArchOutline, Divider, Star } from "@/components/brand/Brand";
+import { ArchOutline, Divider } from "@/components/brand/Brand";
 import { SubscribeForm } from "@/components/forms/SubscribeForm";
 import { Faq } from "@/components/site/Faq";
-import { FeatureStoryCard, StoryRow } from "@/components/story/StoryCard";
+import { HomeHero } from "@/components/home/HomeHero";
+import { StoryIndex, type IndexItem } from "@/components/home/StoryIndex";
 import { config } from "@/lib/config";
-import { formatDateShort, storyNumber, weekdayName } from "@/lib/format";
+import { storyNumber } from "@/lib/format";
 import { listUpcomingPublic } from "@/lib/stories";
 
 export const dynamic = "force-dynamic";
@@ -15,50 +16,11 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ── Hero: the doorway ── */}
-      <section className="frame relative -mt-2 flex min-h-[86svh] flex-col items-center justify-center overflow-hidden px-6 pb-16 pt-6 text-center">
-        <div className="vignette pointer-events-none absolute inset-0" />
-        <div className="fade-in relative">
-          <Doorway
-            href={next ? `/stories/${next.story.slug}` : "#list"}
-            label={next ? `לסיפור הבא: סיפור ${storyNumber(next.story.number)}, ${next.story.title}` : "הסיפור הבא מתבשל"}
-          >
-            {next ? (
-              <>
-                <span className="story-label text-[0.72rem]">הסיפור הבא</span>
-                <span className="ltr tnum font-wordmark text-[4.5rem] leading-none text-ink">{storyNumber(next.story.number)}</span>
-                <span className="mt-1 text-sm text-ink-muted">
-                  {weekdayName(next.story.date)} · <span className="ltr tnum">{formatDateShort(next.story.date)}</span>
-                </span>
-              </>
-            ) : (
-              <>
-                <Star className="h-4 w-4" />
-                <span className="mt-2 text-sm text-ink-muted">הסיפור הבא מתבשל</span>
-              </>
-            )}
-          </Doorway>
-        </div>
-        <div className="relative mt-8 flex flex-col items-center">
-          <h1 className="sr-only">PNIMA · כל ערב, סיפור אחר</h1>
-          <p className="wordmark ltr text-4xl text-ink sm:text-5xl" aria-hidden="true">
-            PNIMA
-          </p>
-          <p className="mt-3 flex items-center gap-3 text-lg text-gold" aria-hidden="true">
-            <Star className="h-2.5 w-2.5" /> כל ערב, סיפור אחר <Star className="h-2.5 w-2.5" />
-          </p>
-          <p className="mt-6 max-w-md text-[1.1rem] text-ink/90">
-            ערבים אינטימיים ב{config.area}. <span className="tnum">45</span> אורחים, שולחן אחד ארוך של אוכל טוב, וסיפור אחר בכל פעם.
-          </p>
-          <a href="#upcoming" className="btn mt-8">
-            לסיפורים הקרובים
-          </a>
-        </div>
-      </section>
+      <HomeHero featured={next} />
 
       {/* ── Upcoming stories ── */}
       <section id="upcoming" aria-labelledby="upcoming-title" className="mx-auto max-w-5xl scroll-mt-6 px-5 pt-20 md:pt-28">
-        <SectionTitle id="upcoming-title" eyebrow="הערבים הקרובים" title="הסיפורים הבאים" />
+        <SectionTitle id="upcoming-title" eyebrow="הערבים הקרובים" title="בחרו ערב" />
         {upcoming.length === 0 ? (
           <div className="mx-auto mt-10 max-w-md text-center">
             <p className="font-display text-2xl">הסיפור הבא מתבשל.</p>
@@ -68,19 +30,8 @@ export default async function HomePage() {
             </a>
           </div>
         ) : (
-          <div className="mt-12 grid items-start gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
-            <FeatureStoryCard item={upcoming[0]} />
-            {upcoming.length > 1 && (
-              <div className="md:pt-10">
-                <h3 className="story-label mb-2">ובהמשך</h3>
-                {upcoming.slice(1, 5).map((item) => (
-                  <StoryRow key={item.story.id} item={item} />
-                ))}
-                <Link href="/stories" className="link mt-6 inline-block">
-                  לכל הסיפורים
-                </Link>
-              </div>
-            )}
+          <div className="mt-12">
+            <StoryIndex items={upcoming.map(toIndexItem)} />
           </div>
         )}
       </section>
@@ -116,9 +67,9 @@ export default async function HomePage() {
           <div className="glow -start-20 top-1/2 h-72 w-72 -translate-y-1/2 opacity-60" />
           <div className="relative grid items-center gap-8 md:grid-cols-[1fr_auto]">
             <div>
-              <p className="story-label">ימי חמישי</p>
+              <p className="story-label">חמישי שלכם · אירוע פרטי</p>
               <h2 id="thursday-title" className="mt-2 text-4xl md:text-5xl">
-                חמישי שלכם
+                הפעם, אתם בוחרים את האורחים.
               </h2>
               <p className="mt-4 max-w-md text-[1.1rem] text-ink/90">
                 המקום שלכם לערב אחד. עד <span className="tnum">45</span> אורחים, בימי חמישי.
@@ -166,15 +117,11 @@ function SectionTitle({ id, eyebrow, title }: { id: string; eyebrow: string; tit
   );
 }
 
-/** The signature element: a lit doorway you step into. */
-function Doorway({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
-  return (
-    <a href={href} aria-label={label} className="group relative block h-[19rem] w-[13.5rem] sm:h-[22rem] sm:w-[15.5rem]">
-      {/* light spilling out onto the floor */}
-      <div className="glow glow-breathe -bottom-10 left-1/2 h-24 w-[150%] -translate-x-1/2 opacity-80" />
-      <div className="arch absolute inset-0 border border-gold/80 bg-[radial-gradient(120%_85%_at_50%_105%,color-mix(in_srgb,var(--gold)_30%,transparent)_0%,color-mix(in_srgb,var(--gold)_8%,transparent)_45%,transparent_80%),linear-gradient(to_bottom,var(--wine),var(--bg-deep))] transition-[border-color,box-shadow] duration-700 group-hover:border-gold-bright group-hover:shadow-[0_0_60px_-10px_var(--gold)]" />
-      <div className="arch absolute inset-[9px] border border-gold/30" />
-      <span className="absolute inset-0 flex flex-col items-center justify-end gap-1 pb-12">{children}</span>
-    </a>
-  );
+function toIndexItem({ story, seats, state }: Awaited<ReturnType<typeof listUpcomingPublic>>[number]): IndexItem {
+  const { id, slug, number, title, guest_name, category_label, date, price_ils, included, image, image_position, image_alt, illustration } = story;
+  return {
+    story: { id, slug, number, title, guest_name, category_label, date, price_ils, included, image, image_position, image_alt, illustration },
+    seats: { free: seats.free, capacity: seats.capacity },
+    state,
+  };
 }

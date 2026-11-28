@@ -37,7 +37,7 @@ function Flame({ x, y }: { x: number; y: number }) {
   );
 }
 
-function Art({ name }: { name: IllustrationKey }) {
+export function Art({ name }: { name: IllustrationKey }) {
   switch (name) {
     case "chair":
       return (
@@ -123,11 +123,14 @@ export function ArchIllustration({
   name,
   image,
   alt,
+  position,
   className = "",
 }: {
   name: string;
   image?: string | null;
   alt?: string;
+  /** CSS object-position focal point for photos */
+  position?: string;
   className?: string;
 }) {
   const key: IllustrationKey = isIllustration(name) ? name : "table";
@@ -137,7 +140,14 @@ export function ArchIllustration({
       <div className="arch relative h-full w-full border border-line bg-gradient-to-b from-wine/60 via-bg to-bg-deep">
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt={alt ?? ""} className="h-full w-full object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)]" />
+          <img
+            src={image}
+            alt={alt ?? ""}
+            loading="lazy"
+            decoding="async"
+            style={{ objectPosition: position }}
+            className="h-full w-full object-cover [mask-image:linear-gradient(to_bottom,black_72%,transparent)]"
+          />
         ) : (
           <svg viewBox="0 0 200 240" className="h-full w-full" role="img" aria-label={alt ?? ILLUSTRATIONS[key]}>
             <defs>
@@ -154,5 +164,29 @@ export function ArchIllustration({
         )}
       </div>
     </div>
+  );
+}
+
+/** Full-bleed illustration that crops like a photo (used inside the hero frame). */
+export function IllustrationFill({ name, label }: { name: string; label?: string }) {
+  const key: IllustrationKey = isIllustration(name) ? name : "table";
+  return (
+    <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" className="h-full w-full" role="img" aria-label={label ?? ILLUSTRATIONS[key]}>
+      <defs>
+        <radialGradient id={`fill-floor-${key}`} cx="50%" cy="88%" r="70%">
+          <stop offset="0%" stopColor="var(--gold)" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="var(--gold)" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="fill-room" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="var(--wine)" />
+          <stop offset="1" stopColor="var(--bg-deep)" />
+        </linearGradient>
+      </defs>
+      <rect x="-200" y="-200" width="600" height="640" fill="url(#fill-room)" />
+      <rect x="-200" y="-200" width="600" height="640" fill={`url(#fill-floor-${key})`} />
+      <g transform="translate(0 6)">
+        <Art name={key} />
+      </g>
+    </svg>
   );
 }

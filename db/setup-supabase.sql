@@ -176,6 +176,14 @@ alter table rate_limit_hits   enable row level security;
 create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now());
 insert into schema_migrations (name) values ('001_init.sql') on conflict do nothing;
 
+-- Story photography for the scroll experience.
+-- image_position: CSS object-position focal point for the guest portrait (keeps the face in frame).
+-- menu_images: up to four approved dish/drink photos shown at the edges of "תפריט הערב".
+alter table stories add column if not exists image_position text not null default '50% 30%';
+alter table stories add column if not exists image_alt text;
+alter table stories add column if not exists menu_images jsonb not null default '[]'::jsonb;
+insert into schema_migrations (name) values ('002_story_images.sql') on conflict do nothing;
+
 -- Seed: the known schedule
 insert into stories (id, number, slug, title, subtitle, guest_name, category_label, teaser, description, date, doors_time, start_time, day_type, capacity, price_ils, max_party_size, included, menu, menu_subtitle, menu_note, image, illustration, payment_url, payment_note, visibility, registration_cutoff, hold_hours, show_address, created_at, updated_at) VALUES ('19b5d412-6bc0-4dd5-8796-e66a64f0f01c', 1, 'bein-hamitarim', 'בין המיתרים', NULL, '[שם האורח]', 'ערב אקוסטי', 'גיטרה אקוסטית, כמה צעדים מהכיסא שלכם.', 'ערב של שירים וסיפורים מאחורי הקלעים: איך נולד שיר, מה קרה באולפן, ומה לא נכנס לאלבום.
 

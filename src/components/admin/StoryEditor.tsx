@@ -31,6 +31,9 @@ export interface StoryFormValues {
   menu_note: string;
   illustration: string;
   image: string;
+  image_position: string;
+  image_alt: string;
+  menu_images: string[];
   payment_url: string;
   payment_note: string;
   visibility: "draft" | "invite_only" | "public";
@@ -229,7 +232,34 @@ export function StoryEditor({ initial }: { initial: StoryFormValues }) {
             ))}
           </select>
         </label>
-        <Input label="תמונה (נתיב או קישור)" name="image" dir="ltr" defaultValue={initial.image} hint="רק תמונה שאושרה לשימוש. לדוגמה /stories/04.jpg" />
+        <Input
+          label="צילום האורח (קישור)"
+          name="image"
+          dir="ltr"
+          defaultValue={initial.image}
+          hint="רק צילום שהאמן אישר לפרסום. העלו ל-Supabase Storage והדביקו את הקישור הציבורי"
+        />
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="font-semibold">מיקוד הפנים בתמונה</span>
+          <select name="image_position" className="field-input" defaultValue={initial.image_position}>
+            <option value="50% 30%">מרכז, למעלה (ברירת מחדל)</option>
+            <option value="30% 25%">פנים בצד ימין של התמונה</option>
+            <option value="70% 25%">פנים בצד שמאל של התמונה</option>
+            <option value="50% 15%">מרכז, גבוה מאוד</option>
+            <option value="50% 50%">מרכז התמונה</option>
+          </select>
+          <span className="text-xs text-ink-muted">כך הפנים נשארים בתוך הקשת כשהיא נפתחת</span>
+        </label>
+        <Input label="תיאור התמונה (לקוראי מסך)" name="image_alt" defaultValue={initial.image_alt} hint="לדוגמה: האורח מנגן בגיטרה אקוסטית" />
+        <Area
+          label="צילומי מנות לצדי התפריט"
+          name="menu_images"
+          dir="ltr"
+          rows={3}
+          defaultValue={initial.menu_images.join("\n")}
+          className="sm:col-span-2"
+          hint="קישור בכל שורה, עד 4. מוצגים בצדי התפריט במחשב ובין קבוצות המנות בנייד"
+        />
         <Input label="קישור לתשלום (Bit / PayBox)" name="payment_url" dir="ltr" defaultValue={initial.payment_url} error={e.payment_url} />
         <Input label="הנחיות תשלום" name="payment_note" defaultValue={initial.payment_note} hint="ריק = ״פרטי התשלום יישלחו בוואטסאפ״" />
       </Panel>

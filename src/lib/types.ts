@@ -40,6 +40,11 @@ export interface Story {
   menu_subtitle: string | null;
   menu_note: string | null;
   image: string | null;
+  /** CSS object-position for the portrait, e.g. "35% 25%" */
+  image_position: string;
+  image_alt: string | null;
+  /** Approved dish/drink photos for the menu edges (max 4) */
+  menu_images: string[];
   illustration: string;
   payment_url: string | null;
   payment_note: string | null;

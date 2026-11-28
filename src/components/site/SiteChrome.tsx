@@ -12,7 +12,9 @@ export function SiteHeader() {
         דילוג לתוכן
       </a>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-10 md:py-6">
-        <LogoLink />
+        <span className="site-logo">
+          <LogoLink />
+        </span>
         <nav aria-label="ניווט ראשי">
           <ul className="flex items-center gap-5 text-[0.95rem] md:gap-8">
             <li>

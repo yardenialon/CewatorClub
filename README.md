@@ -57,6 +57,13 @@ late payment after the seats were resold, 12:00 cutoff and custom cutoff, offer-
 RLS is enabled on every table with no policies: Supabase's public API can't read or write anything.
 The site talks to Postgres only from the server.
 
+## The scroll experience
+
+- **Hero (home):** the soonest *public* story is featured automatically. To change it, publish or reschedule stories in the admin; the animation code never changes.
+- **Photos:** in the admin story editor set *צילום האורח* (a public https URL, e.g. from a Supabase Storage public bucket), its focal point (*מיקוד הפנים*) so the face stays inside the arch, alt text, and up to four dish photos for the menu edges. Use only photos the artist or owners approved for publication. Without a photo the arch shows the story's neutral line illustration.
+- **Motion code:** `src/components/motion/ThresholdFrame.tsx` (arch → wide frame, reversible function of scroll progress) and `RevealOnView.tsx` (one soft menu-photo reveal). Styles: `.threshold*` and `.edge-photo` in `globals.css`.
+- **Draft preview:** while logged in as an owner, a draft's page `/stories/<slug>` opens with a preview banner (form inactive).
+
 ## Brand swaps
 
 - **Colours:** `src/app/globals.css`, `:root` block. One place.

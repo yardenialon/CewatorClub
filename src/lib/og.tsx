@@ -16,7 +16,7 @@ export async function ogFonts() {
   ];
 }
 
-export const OG = { bg: "#2A0810", wine: "#4A0012", deep: "#1D050A", gold: "#E3A67F", bright: "#F6CFA8", ink: "#F5EADD", muted: "#C8AA9B" };
+export const OG = { bg: "#4A0012", wine: "#6E1627", deep: "#2C000B", gold: "#D8A48C", bright: "#F2CDB3", ink: "#F8F5ED", muted: "#DCC4B8" };
 
 /** The brand frame + arch used by every share image. */
 export function OgCard({ children }: { children: React.ReactNode }) {
@@ -35,7 +35,7 @@ export function OgCard({ children }: { children: React.ReactNode }) {
         style={{
           flex: 1,
           display: "flex",
-          border: `1px solid rgba(227,166,127,0.5)`,
+          border: `1px solid rgba(212,161,90,0.6)`,
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 80px",
@@ -60,7 +60,7 @@ export function OgArch({ number }: { number?: string }) {
         paddingBottom: 60,
         border: `2px solid ${OG.gold}`,
         borderRadius: "125px 125px 0 0",
-        background: `radial-gradient(ellipse 100% 70% at 50% 100%, rgba(227,166,127,0.4), rgba(74,0,18,0.2) 70%)`,
+        background: `radial-gradient(ellipse 100% 70% at 50% 100%, rgba(216,164,140,0.4), rgba(74,0,18,0.2) 70%)`,
       }}
     >
       {number && <div style={{ fontFamily: "Cormorant", fontSize: 110, color: OG.ink, lineHeight: 1 }}>{number}</div>}

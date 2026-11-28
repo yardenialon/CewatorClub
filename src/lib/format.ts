@@ -66,3 +66,11 @@ export function seatsPhrase(n: number): string {
 export function guestsPhrase(n: number): string {
   return n === 1 ? "אורח אחד" : `${n} אורחים`;
 }
+
+const monthFmt = new Intl.DateTimeFormat("he-IL", { month: "long", timeZone: "UTC" });
+
+/** '2027-01-03' → { day: '03', month: 'ינואר', weekday: 'יום ראשון' } for editorial date blocks */
+export function dateParts(date: string) {
+  const d = new Date(`${date}T12:00:00Z`);
+  return { day: date.slice(8, 10), month: monthFmt.format(d), weekday: weekdayFmt.format(d) };
+}

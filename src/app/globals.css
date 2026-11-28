@@ -6,18 +6,19 @@
    the identity board.
    ─────────────────────────────────────────────────────────────── */
 :root {
-  /* dark room (default) */
-  --bg: #2a0810;
-  --bg-deep: #1d050a;
-  --surface: #3a0f18;
-  --wine: #4a0012; /* identity-board burgundy: the lit centre of the room */
-  --gold: #e3a67f; /* rose gold: labels, accents, button outline */
-  --gold-bright: #f6cfa8; /* hover, glow, low-seat warning */
-  --gold-warm: #d4a15a; /* identity-board warm gold: frames, dividers */
-  --ink: #f5eadd; /* warm cream text */
-  --ink-muted: #c8aa9b;
-  --line: rgba(227, 166, 127, 0.35);
-  --line-soft: rgba(227, 166, 127, 0.18);
+  /* Identity board palette (owners' decision, 2026-11-28):
+     burgundy #4A0012 · cream #F8F5ED · rose gold #D8A48C · warm gold #D4A15A */
+  --bg: #4a0012; /* burgundy: the room */
+  --bg-deep: #2c000b; /* vignette edges, footer, overlays */
+  --surface: #5b0a1d; /* cards, form panels */
+  --wine: #6e1627; /* the lit centre of the room, behind the halo */
+  --gold: #d8a48c; /* rose gold: story numbers, labels, button outline */
+  --gold-bright: #f2cdb3; /* hover, glow, low-seat warning */
+  --gold-warm: #d4a15a; /* warm gold: inner frame, dividers, price frame */
+  --ink: #f8f5ed; /* cream text */
+  --ink-muted: #dcc4b8;
+  --line: rgba(212, 161, 90, 0.42);
+  --line-soft: rgba(212, 161, 90, 0.2);
 
   /* light paper (optional menu block) */
   --paper: #f6efe6;
@@ -29,7 +30,7 @@
   --ok-bg: rgba(169, 216, 176, 0.1);
   --err: #ffaa9e;
   --err-bg: rgba(255, 170, 158, 0.1);
-  --soldout: #b9a3a8;
+  --soldout: #cdb6ba;
 
   color-scheme: dark;
 }
@@ -262,7 +263,7 @@ p {
   inset: 1px 1.5px;
   z-index: -1;
   clip-path: inherit;
-  background: linear-gradient(180deg, #45121c, var(--bg));
+  background: linear-gradient(180deg, #5e0d20, var(--bg));
   transition: opacity 0.35s var(--ease-soft);
 }
 .btn:hover,
@@ -310,7 +311,7 @@ p {
 .field-input {
   width: 100%;
   min-height: 3.1rem;
-  background: rgba(29, 5, 10, 0.55);
+  background: rgba(44, 0, 11, 0.5);
   border: 1px solid var(--line);
   border-radius: 2px;
   padding: 0.65rem 0.9rem;
@@ -329,7 +330,7 @@ p {
 .field-input:focus {
   outline: none;
   border-color: var(--gold-bright);
-  background: rgba(29, 5, 10, 0.8);
+  background: rgba(44, 0, 11, 0.78);
   box-shadow: 0 0 0 3px rgba(246, 207, 168, 0.18);
 }
 .field-input[aria-invalid="true"] {
@@ -378,6 +379,100 @@ input[type="date"].field-input {
 }
 .check:checked::before {
   transform: scale(1);
+}
+
+/* ───────────── Signature transition: the arch opens (see ThresholdFrame) ───────────── */
+.threshold {
+  position: relative;
+  /* static arch when JS is unavailable */
+  --side: 29%;
+  --r: 9999px;
+  --halo: 0.55;
+  --shift: 0px;
+  --zoom: 1;
+  --rule: 0;
+}
+@media (max-width: 1023px) {
+  .threshold {
+    --side: 19%;
+  }
+}
+.threshold-halo {
+  position: absolute;
+  inset-inline: 10%;
+  bottom: -7%;
+  height: 32%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 48%, transparent), transparent);
+  opacity: var(--halo);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.threshold-edge,
+.threshold-mask {
+  position: absolute;
+  inset: 0;
+}
+.threshold-edge {
+  /* the fine gold edge = 1px of this layer left visible around the mask */
+  background: linear-gradient(to bottom, var(--gold-bright), var(--gold-warm) 55%, transparent);
+  clip-path: inset(0 calc(var(--side) - 1px) 0 calc(var(--side) - 1px) round calc(var(--r) + 1px) calc(var(--r) + 1px) 0 0);
+}
+.threshold-mask {
+  overflow: hidden;
+  background: var(--bg-deep);
+  clip-path: inset(1px var(--side) 0 var(--side) round var(--r) var(--r) 0 0);
+}
+.threshold-media {
+  position: absolute;
+  inset: 0;
+  transform: translateY(var(--shift)) scale(var(--zoom));
+  transform-origin: 50% 38%;
+  will-change: transform;
+}
+.threshold-media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.threshold-media::after {
+  /* warm light melting into the room, like the invitation portrait */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 34%;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 92%, transparent));
+  pointer-events: none;
+}
+.threshold-rule {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+  transform: scaleX(var(--rule));
+  opacity: var(--rule);
+}
+
+/* Menu edge photos: one soft reveal inside a fixed crop */
+.edge-photo img {
+  transition:
+    opacity 0.45s var(--ease-soft),
+    transform 0.45s var(--ease-soft);
+}
+.edge-photo[data-reveal="pending"] img {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+/* Stop decorative movement while someone is filling in a form */
+body:has(form:focus-within) .glow-breathe,
+body:has(form:focus-within) .threshold-media {
+  animation-play-state: paused;
+}
+
+/* The home hero carries the full lockup; the header mark steps back */
+body:has([data-home-hero]) .site-logo {
+  visibility: hidden;
 }
 
 /* Print: door list */
