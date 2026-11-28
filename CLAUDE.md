@@ -46,7 +46,7 @@ The brand already has printed-style invitations. The site must look like the sam
 
 ### 3.1 Colour tokens
 
-Hex values are sampled by eye from the concept artwork. Treat them as starting points and keep them in one place (CSS variables / Tailwind theme) so they can be corrected when final brand files arrive.
+**Owners' decision (2026-11-28): use the identity board palette** — burgundy `#4A0012` as the room, cream `#F8F5ED` text, rose gold `#D8A48C` for story numbers and labels, warm gold `#D4A15A` for the inner frame and dividers. The live values are in `src/app/globals.css` (`:root`); the table below is the original eyeballed starting point, kept for history. Keep all colours in that one place.
 
 **Dark theme (default, used for almost everything):**
 
@@ -98,7 +98,7 @@ The final logo is **not ready** (the monogram is being revised). Until an SVG is
 - No stock "event platform" look: no bright gradients, no rounded white cards on grey, no emoji.
 - No pure black and no pure white.
 - No carousels that auto-advance. No pop-ups on load.
-- No animation beyond gentle fades and a slow glow; respect `prefers-reduced-motion`.
+- Motion (owners' decision, 2026-11-28, see `docs/` scroll-experience brief "דרך הקשת, אל השולחן"): gentle fades, a slow glow, and **one** signature scroll transition — the hero arch opens into a wide frame (`src/components/motion/ThresholdFrame.tsx`), plus a single soft reveal of a menu photo. Native scroll only, no scroll hijacking, no parallax on mobile, decorative motion pauses while a form is in use, and `prefers-reduced-motion` renders the composed end state.
 - **No names or photos of real artists or guests as placeholder content.** Use `[שם האורח]` and neutral imagery (an empty chair, a guitar, a table) until an artist is confirmed and has supplied an approved photo.
 - No AI-generated likenesses of real people, ever.
 

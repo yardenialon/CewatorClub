@@ -8,14 +8,14 @@ import { formatPhoneLocal } from "../phone";
 import type { Inquiry, Registration, Story, WaitlistEntry } from "../types";
 
 const C = {
-  bg: "#2A0810",
-  deep: "#1D050A",
-  surface: "#3A0F18",
-  gold: "#E3A67F",
-  goldBright: "#F6CFA8",
-  ink: "#F5EADD",
-  muted: "#C8AA9B",
-  line: "#6B3A33",
+  bg: "#4A0012",
+  deep: "#2C000B",
+  surface: "#5B0A1D",
+  gold: "#D8A48C",
+  goldBright: "#F2CDB3",
+  ink: "#F8F5ED",
+  muted: "#DCC4B8",
+  line: "#8A4A3A",
 };
 
 const esc = (s: string | null | undefined) =>

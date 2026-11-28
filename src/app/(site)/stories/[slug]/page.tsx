@@ -10,7 +10,8 @@ import { StickyBookBar } from "@/components/story/StickyBookBar";
 import { StoryHeading } from "@/components/story/StoryCard";
 import { config, placeholders, whatsappLink } from "@/lib/config";
 import { formatDateLong, formatPrice, formatTime, storyNumber } from "@/lib/format";
-import { getPublicStory } from "@/lib/stories";
+import { getPublicStory, getStoryForPreview } from "@/lib/stories";
+import { currentAdmin } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function StoryPage({ params }: Props) {
   const { slug } = await params;
-  const data = await getPublicStory(slug);
+  let data = await getPublicStory(slug);
+  // Owners can preview drafts on the real page (never indexed, form inactive).
+  const preview = !data && !!(await currentAdmin());
+  if (preview) data = await getStoryForPreview(slug);
   if (!data) notFound();
   const { story, seats, state } = data;
 
@@ -42,10 +46,15 @@ export default async function StoryPage({ params }: Props) {
   const address = story.show_address && config.venueAddress ? config.venueAddress : null;
   const wa = whatsappLink(`היי, לגבי סיפור ${storyNumber(story.number)} · ${story.title}`);
   const paragraphs = story.description.split(/\n{2,}/).filter(Boolean);
-  const bookable = state === "open" || state === "full";
+  const bookable = !preview && (state === "open" || state === "full");
 
   return (
     <>
+      {preview && (
+        <p className="sticky top-0 z-40 bg-gold px-4 py-2 text-center text-[0.95rem] font-semibold text-bg" role="status">
+          תצוגה מקדימה של טיוטה. רק בעלי הניהול רואים את העמוד הזה, וההרשמה בו לא פעילה.
+        </p>
+      )}
       {/* ── The invitation ── */}
       <section id="story-hero" className="frame mx-auto max-w-6xl px-6 pb-16 pt-8 sm:px-10 md:pb-24 md:pt-14">
         <div className="grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-16">
@@ -76,6 +85,8 @@ export default async function StoryPage({ params }: Props) {
             <ArchIllustration
               name={story.illustration}
               image={story.image}
+              position={story.image_position}
+              alt={story.image_alt ?? story.guest_name ?? story.title}
               className="mx-auto aspect-[5/7] w-[62%] max-w-xs md:w-full"
             />
           </div>
@@ -133,7 +144,7 @@ export default async function StoryPage({ params }: Props) {
 
       {/* ── The menu ── */}
       <div className="mx-auto max-w-4xl px-3 sm:px-6">
-        <MenuBlock sections={story.menu} subtitle={story.menu_subtitle} note={story.menu_note} storyLabel={label} />
+        <MenuBlock sections={story.menu} subtitle={story.menu_subtitle} note={story.menu_note} storyLabel={label} images={story.menu_images} />
       </div>
 
       {/* ── Registration ── */}
@@ -163,7 +174,7 @@ export default async function StoryPage({ params }: Props) {
           ) : (
             <div className="py-6 text-center">
               <p className="text-xl font-display">
-                {state === "past" ? "הסיפור הזה כבר סופר." : "ההרשמה לערב הזה נסגרה."}
+                {preview ? "ההרשמה תיפתח כשהסיפור יפורסם." : state === "past" ? "הסיפור הזה כבר סופר." : "ההרשמה לערב הזה נסגרה."}
               </p>
               <p className="mt-3 text-ink-muted">
                 {state === "closed" && wa ? (

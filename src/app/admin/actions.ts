@@ -220,7 +220,10 @@ const storySchema = z.object({
   menu_subtitle: z.string().trim().optional().default(""),
   menu_note: z.string().trim().optional().default(""),
   illustration: z.string().default("table"),
-  image: z.string().trim().optional().default(""),
+  image: z.union([z.literal(""), z.string().trim().regex(/^(https:\/\/|\/)[^\s]+$/, "קישור לא תקין")]).optional().default(""),
+  image_position: z.string().regex(/^\d{1,3}% \d{1,3}%$/).default("50% 30%"),
+  image_alt: z.string().trim().max(200).optional().default(""),
+  menu_images: z.string().optional().default(""),
   payment_url: z.union([z.literal(""), z.url("קישור לא תקין")]).optional().default(""),
   payment_note: z.string().trim().optional().default(""),
   visibility: z.enum(["draft", "invite_only", "public"]),
@@ -242,6 +245,11 @@ export async function saveStoryAction(_prev: StoryFormState, fd: FormData): Prom
   } catch {
     return { status: "error", message: "התפריט לא תקין", errors: { menu: "בדקו שלכל קבוצה יש כותרת" } };
   }
+  const menuImages = d.menu_images
+    .split("\n")
+    .map((u) => u.trim())
+    .filter((u) => /^(https:\/\/|\/)\S+$/.test(u))
+    .slice(0, 4);
   const included = d.included
     .split("\n")
     .map((s) => s.trim())
@@ -251,6 +259,7 @@ export async function saveStoryAction(_prev: StoryFormState, fd: FormData): Prom
     d.date, d.doors_time, d.start_time, d.day_type, d.capacity, d.price_ils, d.max_party_size, d.hold_hours,
     d.registration_cutoff || null, JSON.stringify(included), JSON.stringify(menu), d.menu_subtitle || null, d.menu_note || null,
     d.illustration, d.image || null, d.payment_url || null, d.payment_note || null, d.visibility, d.show_address === "on",
+    d.image_position, d.image_alt || null, JSON.stringify(menuImages),
   ];
   let id = d.id;
   try {
@@ -268,8 +277,9 @@ export async function saveStoryAction(_prev: StoryFormState, fd: FormData): Prom
         `update stories set number=$1, slug=$2, title=$3, guest_name=$4, category_label=$5, teaser=$6, subtitle=$7, description=$8,
            date=$9, doors_time=$10, start_time=$11, day_type=$12, capacity=$13, price_ils=$14, max_party_size=$15, hold_hours=$16,
            registration_cutoff=($17::timestamp at time zone 'Asia/Jerusalem'), included=$18, menu=$19, menu_subtitle=$20, menu_note=$21,
-           illustration=$22, image=$23, payment_url=$24, payment_note=$25, visibility=$26, show_address=$27, updated_at=now()
-         where id=$28`,
+           illustration=$22, image=$23, payment_url=$24, payment_note=$25, visibility=$26, show_address=$27,
+           image_position=$28, image_alt=$29, menu_images=$30, updated_at=now()
+         where id=$31`,
         [...values, id],
       );
       await audit(actor, "update_story", "story", id);
@@ -277,8 +287,8 @@ export async function saveStoryAction(_prev: StoryFormState, fd: FormData): Prom
       const { rows } = await db.query<{ id: string }>(
         `insert into stories (number, slug, title, guest_name, category_label, teaser, subtitle, description, date, doors_time,
            start_time, day_type, capacity, price_ils, max_party_size, hold_hours, registration_cutoff, included, menu, menu_subtitle,
-           menu_note, illustration, image, payment_url, payment_note, visibility, show_address)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,($17::timestamp at time zone 'Asia/Jerusalem'),$18,$19,$20,$21,$22,$23,$24,$25,$26,$27)
+           menu_note, illustration, image, payment_url, payment_note, visibility, show_address, image_position, image_alt, menu_images)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,($17::timestamp at time zone 'Asia/Jerusalem'),$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30)
          returning id`,
         values,
       );
@@ -302,10 +312,11 @@ export async function duplicateStoryAction(fd: FormData) {
   const { rows } = await db.query<{ id: string }>(
     `insert into stories (number, slug, title, guest_name, category_label, teaser, subtitle, description, date, doors_time, start_time,
        day_type, capacity, price_ils, max_party_size, hold_hours, included, menu, menu_subtitle, menu_note, illustration, image,
-       payment_url, payment_note, visibility, show_address)
+       payment_url, payment_note, visibility, show_address, image_position, image_alt, menu_images)
      select (select coalesce(max(number),0)+1 from stories), slug || '-' || substr(md5(random()::text),1,4), title, guest_name,
        category_label, teaser, subtitle, description, date + 7, doors_time, start_time, day_type, capacity, price_ils, max_party_size,
-       hold_hours, included, menu, menu_subtitle, menu_note, illustration, image, payment_url, payment_note, 'draft', show_address
+       hold_hours, included, menu, menu_subtitle, menu_note, illustration, image, payment_url, payment_note, 'draft', show_address,
+       image_position, image_alt, menu_images
      from stories where id = $1 returning id`,
     [id],
   );
