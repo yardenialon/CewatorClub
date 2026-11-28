@@ -39,8 +39,8 @@ late payment after the seats were resold, 12:00 cutoff and custom cutoff, offer-
 
 - `src/lib/booking.ts` is the engine. Every write that changes seat usage locks the story row (`select … for update`)
   inside a transaction, so seat math is serialised per story. A partial unique index prevents two active bookings per phone.
-- Seats taken = `paid` + `held` whose hold has not expired. Holds expire lazily on every availability read and every
-  15 minutes via Vercel Cron (`/api/cron/expire-holds`, `CRON_SECRET`). Each expiry sends one "hold expired" email.
+- Seats taken = `paid` + `held` whose hold has not expired. Holds expire lazily on every availability read, plus a daily
+  sweep via Vercel Cron (`/api/cron/expire-holds`, `CRON_SECRET`; the Hobby plan allows one run a day, on Pro it can run every 15 minutes). Each expiry sends one "hold expired" email.
 - Payment is manual in v1 (Bit/PayBox link per story; an owner clicks **סימון שולם**). `src/lib/payments.ts` is the
   seam for an Israeli card provider later; booking logic doesn't change.
 - Guests get a private, unguessable page `/booking/[token]` with status, payment instructions and an `.ics` calendar file.
