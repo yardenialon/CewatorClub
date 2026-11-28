@@ -1,0 +1,409 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────
+   PNIMA brand tokens: the single place to correct colours when the
+   final brand files arrive. Sampled from the invitation artwork and
+   the identity board.
+   ─────────────────────────────────────────────────────────────── */
+:root {
+  /* dark room (default) */
+  --bg: #2a0810;
+  --bg-deep: #1d050a;
+  --surface: #3a0f18;
+  --wine: #4a0012; /* identity-board burgundy: the lit centre of the room */
+  --gold: #e3a67f; /* rose gold: labels, accents, button outline */
+  --gold-bright: #f6cfa8; /* hover, glow, low-seat warning */
+  --gold-warm: #d4a15a; /* identity-board warm gold: frames, dividers */
+  --ink: #f5eadd; /* warm cream text */
+  --ink-muted: #c8aa9b;
+  --line: rgba(227, 166, 127, 0.35);
+  --line-soft: rgba(227, 166, 127, 0.18);
+
+  /* light paper (optional menu block) */
+  --paper: #f6efe6;
+  --paper-ink: #4e1120;
+  --paper-accent: #b4694a;
+
+  /* semantic states, kept apart from gold, readable on --bg */
+  --ok: #a9d8b0;
+  --ok-bg: rgba(169, 216, 176, 0.1);
+  --err: #ffaa9e;
+  --err-bg: rgba(255, 170, 158, 0.1);
+  --soldout: #b9a3a8;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-wine: var(--wine);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-warm: var(--gold-warm);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-accent: var(--paper-accent);
+  --color-ok: var(--ok);
+  --color-err: var(--err);
+  --color-soldout: var(--soldout);
+
+  --font-display: var(--font-frank), "Frank Ruhl Libre", "David", serif;
+  --font-sans: var(--font-frank), "Frank Ruhl Libre", "David", "Times New Roman", serif; /* same face as the tagline */
+  --font-wordmark: var(--font-cormorant), "Cormorant Garamond", "Bodoni Moda", serif;
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ───────────────────────── base ───────────────────────── */
+html {
+  background: var(--bg-deep);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--wine) 70%, transparent) 0%, transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 18px; /* serif body: one step up for legibility on phones */
+  line-height: 1.65;
+  min-height: 100svh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 19px;
+  }
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* Gold, generous focus ring everywhere */
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* LTR islands inside RTL text: wordmark, prices, times, phones, references */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* ───────────────────────── brand utilities ───────────────────────── */
+
+.wordmark {
+  font-family: var(--font-wordmark);
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  /* letter-spacing adds trailing space after the last letter; pull it back */
+  margin-inline-end: -0.35em;
+  font-weight: 500;
+}
+
+/* Thin gold hairline inset, like the printed invitations */
+.frame {
+  position: relative;
+  isolation: isolate;
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: var(--frame-inset, 14px);
+  border: 1px solid var(--line);
+  pointer-events: none;
+  z-index: 0;
+}
+@media (min-width: 768px) {
+  .frame {
+    --frame-inset: 22px;
+  }
+}
+
+/* The arch: a doorway. Used for image masks and the primary card. */
+.arch {
+  /* Oversized radii are scaled down to fit the width: a true semicircular top. */
+  border-start-start-radius: 9999px;
+  border-start-end-radius: 9999px;
+  overflow: hidden;
+}
+
+/* Story label: small, spaced line above titles */
+.story-label {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Soft warm glow behind images or at the foot of the arch */
+.glow {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 34%, transparent), transparent);
+  filter: blur(8px);
+}
+
+.glow-breathe {
+  animation: breathe 9s var(--ease-soft) infinite alternate;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.9s var(--ease-soft) both;
+}
+.fade-in-late {
+  animation: fadeIn 1.2s 0.25s var(--ease-soft) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Vignette: dark edges of the room */
+.vignette {
+  background: radial-gradient(130% 90% at 50% 40%, transparent 55%, var(--bg-deep) 100%);
+}
+
+/* Section title with hairlines on both sides, as on the printed menu */
+.rule-title {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  justify-content: center;
+}
+.rule-title::before,
+.rule-title::after {
+  content: "";
+  height: 1px;
+  /* basis 0: the title text gets its width first, the rules take what is left */
+  flex: 1 1 0;
+  max-width: 4.5rem;
+  min-width: 1.25rem;
+  background: linear-gradient(to var(--rule-dir, left), transparent, var(--gold-warm));
+}
+.rule-title::after {
+  --rule-dir: right;
+}
+
+/* Buttons: chamfered like the printed "בהזמנה מראש" plate.
+   Outer layer = the gold hairline, ::before = the fill, inset by 1px. */
+.btn {
+  --chamfer: 12px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.1rem;
+  padding-inline: 2rem;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--gold);
+  clip-path: polygon(var(--chamfer) 0, calc(100% - var(--chamfer)) 0, 100% 50%, calc(100% - var(--chamfer)) 100%, var(--chamfer) 100%, 0 50%);
+  transition: color 0.35s var(--ease-soft);
+  cursor: pointer;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1.5px;
+  z-index: -1;
+  clip-path: inherit;
+  background: linear-gradient(180deg, #45121c, var(--bg));
+  transition: opacity 0.35s var(--ease-soft);
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--bg);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  opacity: 0;
+}
+.btn-solid {
+  color: var(--bg);
+}
+.btn-solid::before {
+  opacity: 0;
+}
+.btn-solid:hover,
+.btn-solid:focus-visible {
+  background: var(--gold-bright);
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+/* clip-path hides outlines: draw focus as a glow under the button instead */
+.btn:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 6px var(--gold-bright));
+}
+
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  transition: color 0.25s;
+}
+.link:hover {
+  color: var(--gold-bright);
+}
+
+/* Form fields: higher contrast, fewer ornaments */
+.field-input {
+  width: 100%;
+  min-height: 3.1rem;
+  background: rgba(29, 5, 10, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.65rem 0.9rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+.field-input::placeholder {
+  color: color-mix(in srgb, var(--ink-muted) 75%, transparent);
+}
+.field-input:hover {
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+}
+.field-input:focus {
+  outline: none;
+  border-color: var(--gold-bright);
+  background: rgba(29, 5, 10, 0.8);
+  box-shadow: 0 0 0 3px rgba(246, 207, 168, 0.18);
+}
+.field-input[aria-invalid="true"] {
+  border-color: var(--err);
+}
+textarea.field-input {
+  min-height: 6rem;
+  resize: vertical;
+}
+select.field-input {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+    linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position:
+    0.9rem 50%,
+    1.25rem 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+input[type="date"].field-input {
+  color-scheme: dark;
+}
+
+/* Custom checkbox, still a native input */
+.check {
+  appearance: none;
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.2rem;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  display: grid;
+  place-content: center;
+  background: transparent;
+  cursor: pointer;
+}
+.check::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  transform: scale(0);
+  transition: transform 0.15s;
+  background: var(--gold);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+.check:checked::before {
+  transform: scale(1);
+}
+
+/* Print: door list */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-plain,
+  .print-plain * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #999 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
