@@ -57,17 +57,17 @@ late payment after the seats were resold, 12:00 cutoff and custom cutoff, offer-
 RLS is enabled on every table with no policies: Supabase's public API can't read or write anything.
 The site talks to Postgres only from the server.
 
-## The scroll experience
+## The entrance (home page door)
 
-- **Hero (home):** the soonest *public* story is featured automatically. To change it, publish or reschedule stories in the admin; the animation code never changes.
-- **Photos:** in the admin story editor set *צילום האורח* (a public https URL, e.g. from a Supabase Storage public bucket), its focal point (*מיקוד הפנים*) so the face stays inside the arch, alt text, and up to four dish photos for the menu edges. Use only photos the artist or owners approved for publication. Without a photo the arch shows the story's neutral line illustration.
-- **Motion code:** `src/components/motion/ThresholdFrame.tsx` (arch → wide frame, reversible function of scroll progress) and `RevealOnView.tsx` (one soft menu-photo reveal). Styles: `.threshold*` and `.edge-photo` in `globals.css`.
-- **Draft preview:** while logged in as an owner, a draft's page `/stories/<slug>` opens with a preview banner (form inactive).
+- **Featured evening:** the soonest *public* story is shown behind the door automatically. To feature another, publish or reschedule stories in the admin; the animation code never changes. Owners can preview any story (drafts included) behind the door at `/?preview=<slug>` while logged in.
+- **Per-story photos** (admin story editor): guest portrait (public https URL, e.g. a Supabase Storage public bucket), its focal point, alt text, and up to four dish photos as `URL | dish name` — the name must be the dish in the photo. The first dish photo also appears on the home page. Use only photos approved for publication.
+- **Site photos** (`src/lib/scene.ts`): door leaf, room behind the door, wall, the space, and an optional "human moment". **Temporary:** door, room and space are cut from the door storyboard render; replace them with approved photos of the same crop. The human-moment slot stays hidden until a photo exists.
+- **Motion code:** `src/components/motion/DoorScene.tsx` (scroll → leaf angle, portrait, text crossfade; physical left hinge, `rotateY(+)` = inward) and `RevealOnView.tsx` (one soft menu-photo reveal). Styles: `.door*` and `.edge-photo` in `globals.css`.
 
 ## Brand swaps
 
 - **Colours:** `src/app/globals.css`, `:root` block. One place.
-- **Logo:** put the SVG in `public/brand/` and set `BRAND_LOGO_SRC` in `src/components/brand/Brand.tsx`.
+- **Logo:** `BRAND_LOGO_SRC` / `BRAND_MARK_SRC` in `src/components/brand/Brand.tsx`. **Temporary:** both are transparent crops of the approved lockup on the identity board; swap in the final SVG files there.
 - **Fonts:** `src/app/layout.tsx` (`next/font`). Share-image fonts: `assets/fonts/` (OFL, Frank Ruhl Libre / Cormorant Garamond).
 - **Story images:** only owner-approved photos, set per story in the admin. Until then each story uses a neutral line
   illustration (guitar, chair, microphone, shapes, table, glass, door). No people.

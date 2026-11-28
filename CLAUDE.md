@@ -98,7 +98,7 @@ The final logo is **not ready** (the monogram is being revised). Until an SVG is
 - No stock "event platform" look: no bright gradients, no rounded white cards on grey, no emoji.
 - No pure black and no pure white.
 - No carousels that auto-advance. No pop-ups on load.
-- Motion (owners' decision, 2026-11-28, see `docs/` scroll-experience brief "דרך הקשת, אל השולחן"): gentle fades, a slow glow, and **one** signature scroll transition — the hero arch opens into a wide frame (`src/components/motion/ThresholdFrame.tsx`), plus a single soft reveal of a menu photo. Native scroll only, no scroll hijacking, no parallax on mobile, decorative motion pauses while a form is in use, and `prefers-reduced-motion` renders the composed end state.
+- Motion (owners' decision, 2026-11-28/29; briefs in `docs/`): gentle fades, a slow glow, and **one** signature scroll scene on the home page — an arched door that swings inward on a left hinge and reveals the next evening (`src/components/motion/DoorScene.tsx`, layers in `globals.css` `.door*`; it replaced the earlier arch-expansion hero) — plus a single soft reveal of a menu photo. Native scroll only, no scroll hijacking, decorative motion pauses while a form is in use, keyboard users never need to finish the animation, and `prefers-reduced-motion` shows the open composition.
 - **No names or photos of real artists or guests as placeholder content.** Use `[שם האורח]` and neutral imagery (an empty chair, a guitar, a table) until an artist is confirmed and has supplied an approved photo.
 - No AI-generated likenesses of real people, ever.
 

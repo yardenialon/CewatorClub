@@ -1,5 +1,6 @@
 import { Star } from "@/components/brand/Brand";
 import { RevealOnView } from "@/components/motion/RevealOnView";
+import { parseMenuImage } from "@/lib/format";
 import type { MenuSection } from "@/lib/types";
 
 /**
@@ -20,7 +21,7 @@ export function MenuBlock({
   storyLabel: React.ReactNode;
   images?: string[];
 }) {
-  const photos = images.slice(0, 4);
+  const photos = images.slice(0, 4).map(parseMenuImage);
   // Desktop edge positions, alternating sides like the print reference.
   const edge = [
     "top-[14%] -end-[9%]",
@@ -37,13 +38,13 @@ export function MenuBlock({
     >
       <div className="glow inset-x-[10%] top-0 h-40 opacity-50" />
 
-      {photos.map((src, i) => (
+      {photos.map(({ src, caption }, i) => (
         <RevealOnView
           key={src}
           className={`pointer-events-none absolute hidden aspect-square w-[24%] max-w-[15rem] overflow-hidden rounded-full shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] lg:block ${edge[i]}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt="" loading="lazy" decoding="async" width={240} height={240} className="h-full w-full object-cover" />
+          <img src={src} alt={caption ?? ""} loading="lazy" decoding="async" width={240} height={240} className="h-full w-full object-cover" />
         </RevealOnView>
       ))}
 
@@ -79,7 +80,7 @@ export function MenuBlock({
                 {photos[i] && i < sections.length - 1 && (
                   <RevealOnView className="mx-auto mt-8 aspect-[16/10] w-full max-w-sm overflow-hidden rounded-[2px] lg:hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photos[i]} alt="" loading="lazy" decoding="async" width={384} height={240} className="h-full w-full object-cover" />
+                    <img src={photos[i].src} alt={photos[i].caption ?? ""} loading="lazy" decoding="async" width={384} height={240} className="h-full w-full object-cover" />
                   </RevealOnView>
                 )}
               </div>

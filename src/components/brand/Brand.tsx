@@ -2,10 +2,12 @@ import Link from "next/link";
 import { storyNumber } from "@/lib/format";
 
 /**
- * Final logo SVG is not ready. When it arrives, put it in /public/brand/ and
- * set this to its path, e.g. "/brand/pnima-logo.svg". That is the only change needed.
+ * Logo files. TEMPORARY: both are clean crops of the approved lockup on the
+ * identity board (transparent background). When the final SVG arrives, put it
+ * in /public/brand/ and change these two paths. Nothing else needs to change.
  */
-export const BRAND_LOGO_SRC: string | null = null;
+export const BRAND_LOGO_SRC: string | null = "/brand/pnima-lockup.webp"; // arch + monogram + PNIMA + tagline, 490×443
+export const BRAND_MARK_SRC: string | null = "/brand/pnima-mark.webp"; // arch + monogram only, 284×312
 
 /** Arch outline (doorway). Draws with a hairline; optional soft light at its foot. */
 export function ArchOutline({
@@ -41,12 +43,23 @@ export function ArchOutline({
 
 /** The brand lockup: arch + PNIMA + tagline. */
 export function Logo({ size = "md", tagline = true }: { size?: "sm" | "md" | "lg"; tagline?: boolean }) {
+  if (BRAND_LOGO_SRC && tagline) {
+    // The lockup is artwork: fixed size per breakpoint, never stretched or scaled with scroll.
+    const h = { sm: 64, md: 104, lg: 150 }[size];
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={BRAND_LOGO_SRC}
+        alt="PNIMA · כל ערב, סיפור אחר"
+        width={Math.round((h * 490) / 443)}
+        height={h}
+        decoding="async"
+        style={{ height: h, width: "auto" }}
+      />
+    );
+  }
   const archSize = { sm: "w-7 h-10", md: "w-12 h-[4.2rem]", lg: "w-20 h-28" }[size];
   const word = { sm: "text-[0.95rem]", md: "text-xl", lg: "text-3xl" }[size];
-  if (BRAND_LOGO_SRC) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={BRAND_LOGO_SRC} alt="PNIMA · כל ערב, סיפור אחר" className={archSize.replace(/w-\S+/, "w-auto")} />;
-  }
   return (
     <span className="inline-flex flex-col items-center gap-1.5" aria-label="PNIMA · כל ערב, סיפור אחר" role="img">
       <ArchOutline className={archSize} glow />
@@ -65,7 +78,12 @@ export function Logo({ size = "md", tagline = true }: { size?: "sm" | "md" | "lg
 export function LogoLink({ size = "sm" }: { size?: "sm" | "md" }) {
   return (
     <Link href="/" className="inline-flex items-center gap-3 rounded-sm" aria-label="PNIMA, לדף הבית">
-      <ArchOutline className={size === "sm" ? "h-9 w-6" : "h-12 w-9"} glow />
+      {BRAND_MARK_SRC ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={BRAND_MARK_SRC} alt="" width={size === "sm" ? 36 : 48} height={size === "sm" ? 40 : 53} style={{ height: size === "sm" ? 40 : 53, width: "auto" }} />
+      ) : (
+        <ArchOutline className={size === "sm" ? "h-9 w-6" : "h-12 w-9"} glow />
+      )}
       <span className="wordmark ltr text-[1.05rem] text-ink">PNIMA</span>
     </Link>
   );

@@ -74,3 +74,10 @@ export function dateParts(date: string) {
   const d = new Date(`${date}T12:00:00Z`);
   return { day: date.slice(8, 10), month: monthFmt.format(d), weekday: weekdayFmt.format(d) };
 }
+
+/** A menu photo entry is "URL" or "URL | dish name" (the caption must name the dish in the photo). */
+export function parseMenuImage(entry: string): { src: string; caption: string | null } {
+  const [src, ...rest] = entry.split("|");
+  const caption = rest.join("|").trim();
+  return { src: src.trim(), caption: caption || null };
+}

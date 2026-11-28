@@ -248,7 +248,7 @@ export async function saveStoryAction(_prev: StoryFormState, fd: FormData): Prom
   const menuImages = d.menu_images
     .split("\n")
     .map((u) => u.trim())
-    .filter((u) => /^(https:\/\/|\/)\S+$/.test(u))
+    .filter((u) => /^(https:\/\/|\/)\S+(\s*\|\s*.+)?$/.test(u))
     .slice(0, 4);
   const included = d.included
     .split("\n")
