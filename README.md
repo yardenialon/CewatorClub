@@ -49,7 +49,8 @@ late payment after the seats were resold, 12:00 cutoff and custom cutoff, offer-
 ## Deploy (Vercel + Supabase)
 
 1. Create a Supabase project. Copy the **pooler** connection string into `DATABASE_URL`, set `DATABASE_SSL=true`.
-2. Run `npm run db:migrate` and `npm run db:seed` against it once (from your machine with that `DATABASE_URL`).
+2. Create the tables and stories once: paste [`db/setup-supabase.sql`](db/setup-supabase.sql) into Supabase → SQL Editor → Run
+   (or run `npm run db:setup` from your machine with that `DATABASE_URL`).
 3. Import the repo in Vercel, add the env vars from `.env.example`, set the domain `pnima.club`.
 4. In Resend, verify the `pnima.club` domain and set `RESEND_API_KEY` and `EMAIL_FROM`.
 
