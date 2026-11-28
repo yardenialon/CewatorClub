@@ -26,6 +26,7 @@ const ltr = (s: string) => `<span dir="ltr" style="unicode-bidi:isolate">${esc(s
 function layout(opts: { preheader: string; body: string; footerNote?: string }) {
   return `<!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="dark"><title>PNIMA</title></head>
 <body style="margin:0;padding:0;background:${C.deep};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(opts.preheader)}</div>
@@ -37,18 +38,18 @@ function layout(opts: { preheader: string; body: string; footerNote?: string }) 
 <tr><td align="center" style="padding:36px 24px 8px;">
   <div style="width:34px;height:46px;border:1px solid ${C.gold};border-bottom:none;border-radius:17px 17px 0 0;margin:0 auto 10px;"></div>
   <div dir="ltr" style="font-family:Georgia,'Times New Roman',serif;letter-spacing:0.35em;font-size:20px;color:${C.ink};padding-left:0.35em;">PNIMA</div>
-  <div style="font-family:Arial,sans-serif;font-size:12px;color:${C.gold};margin-top:6px;">✦ כל ערב, סיפור אחר ✦</div>
+  <div style="font-family:'Frank Ruhl Libre',David,'Times New Roman',serif;font-size:12px;color:${C.gold};margin-top:6px;">✦ כל ערב, סיפור אחר ✦</div>
 </td></tr>
-<tr><td style="padding:8px 28px 32px;font-family:Arial,'Assistant',sans-serif;font-size:16px;line-height:1.7;color:${C.ink};text-align:right;" dir="rtl">
+<tr><td style="padding:8px 28px 32px;font-family:'Frank Ruhl Libre',David,'Times New Roman',serif;font-size:16px;line-height:1.7;color:${C.ink};text-align:right;" dir="rtl">
 ${opts.body}
 </td></tr>
 </table></td></tr></table>
-<p style="font-family:Arial,sans-serif;font-size:12px;color:${C.muted};margin:16px 0 0;" dir="rtl">${opts.footerNote ?? "PNIMA · רמת השרון"}</p>
+<p style="font-family:'Frank Ruhl Libre',David,'Times New Roman',serif;font-size:12px;color:${C.muted};margin:16px 0 0;" dir="rtl">${opts.footerNote ?? "PNIMA · רמת השרון"}</p>
 </td></tr></table></body></html>`;
 }
 
 const h1 = (t: string) =>
-  `<h1 style="font-family:Georgia,'Frank Ruhl Libre',serif;font-weight:normal;font-size:26px;line-height:1.3;margin:12px 0 6px;color:${C.ink};text-align:center;">${t}</h1>`;
+  `<h1 style="font-family:'Frank Ruhl Libre',David,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.3;margin:12px 0 6px;color:${C.ink};text-align:center;">${t}</h1>`;
 const label = (story: Story) =>
   `<p style="margin:0;text-align:center;color:${C.gold};font-size:13px;letter-spacing:0.12em;">סיפור ${ltr(storyNumber(story.number))} · ${esc(story.category_label)}</p>`;
 const rule = `<div style="height:1px;background:${C.line};margin:22px auto;width:120px;"></div>`;
@@ -67,7 +68,7 @@ ${rows
 
 function button(href: string, text: string) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:20px auto;"><tr><td style="border:1px solid ${C.gold};background:${C.gold};">
-<a href="${esc(href)}" style="display:inline-block;padding:13px 28px;color:${C.bg};font-weight:bold;text-decoration:none;font-family:Arial,sans-serif;">${t(text)}</a></td></tr></table>`;
+<a href="${esc(href)}" style="display:inline-block;padding:13px 28px;color:${C.bg};font-weight:bold;text-decoration:none;font-family:'Frank Ruhl Libre',David,'Times New Roman',serif;">${t(text)}</a></td></tr></table>`;
 }
 const t = esc;
 

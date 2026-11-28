@@ -1,21 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Assistant, Cormorant_Garamond, Frank_Ruhl_Libre } from "next/font/google";
+import { Cormorant_Garamond, Frank_Ruhl_Libre } from "next/font/google";
 import { config } from "@/lib/config";
 import "./globals.css";
 
+// One Hebrew serif for the whole system, matching the tagline in the logo.
+// Swap here when the original tagline font file is identified.
 const frank = Frank_Ruhl_Libre({
   variable: "--font-frank",
   subsets: ["hebrew", "latin"],
-  weight: ["500"],
+  weight: ["400", "500", "700"],
   display: "swap",
 });
 
-const assistant = Assistant({
-  variable: "--font-assistant",
-  subsets: ["hebrew", "latin"],
-  weight: ["400", "600"],
-  display: "swap",
-});
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -46,7 +42,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="he" dir="rtl" className={`${frank.variable} ${assistant.variable} ${cormorant.variable}`}>
+    <html lang="he" dir="rtl" className={`${frank.variable} ${cormorant.variable}`}>
       <body>{children}</body>
     </html>
   );

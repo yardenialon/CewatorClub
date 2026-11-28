@@ -73,8 +73,7 @@ Semantic colours for form states (success, error, "sold out") must be separate f
 
 ### 3.2 Typography
 
-- **Hebrew display (headings, story titles):** Frank Ruhl Libre, weights 500 and 700. Large, calm, generous line-height.
-- **Hebrew body and UI:** Assistant (400, 600). Fallback: Heebo, Arial.
+- **One Hebrew typeface for the whole system** (owners' decision, 2026-11-28): the same high-contrast serif as the tagline in the logo, for headings, body, forms, admin and emails. The original tagline font is not yet identified; until it is, use Frank Ruhl Libre (400 body, 500 headings, 700 emphasis). Fallback: David, Times New Roman, serif. Swap it in one place (`src/app/layout.tsx`).
 - **Latin wordmark "PNIMA":** a high-contrast serif (Cormorant Garamond or Bodoni Moda), uppercase, letter-spacing about `0.35em`. Used only for the brand name.
 - Numbers in prices, times and seat counts use `font-variant-numeric: tabular-nums`.
 - Body text 17 to 18px on mobile. Never set body text in gold; gold is for accents and short labels only.

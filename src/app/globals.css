@@ -54,7 +54,7 @@
   --color-soldout: var(--soldout);
 
   --font-display: var(--font-frank), "Frank Ruhl Libre", "David", serif;
-  --font-sans: var(--font-assistant), "Assistant", "Heebo", Arial, sans-serif;
+  --font-sans: var(--font-frank), "Frank Ruhl Libre", "David", "Times New Roman", serif; /* same face as the tagline */
   --font-wordmark: var(--font-cormorant), "Cormorant Garamond", "Bodoni Moda", serif;
 
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -73,7 +73,7 @@ body {
     var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 18px; /* serif body: one step up for legibility on phones */
   line-height: 1.65;
   min-height: 100svh;
   text-rendering: optimizeLegibility;
@@ -82,7 +82,7 @@ body {
 
 @media (min-width: 768px) {
   body {
-    font-size: 18px;
+    font-size: 19px;
   }
 }
 
