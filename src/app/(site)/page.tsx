@@ -2,21 +2,27 @@ import Link from "next/link";
 import { ArchOutline, Divider } from "@/components/brand/Brand";
 import { SubscribeForm } from "@/components/forms/SubscribeForm";
 import { Faq } from "@/components/site/Faq";
-import { HomeHero } from "@/components/home/HomeHero";
+import { DoorHero } from "@/components/home/DoorHero";
+import { EveningGallery } from "@/components/home/EveningGallery";
+import { currentAdmin } from "@/lib/admin-auth";
 import { StoryIndex, type IndexItem } from "@/components/home/StoryIndex";
 import { config } from "@/lib/config";
 import { storyNumber } from "@/lib/format";
-import { listUpcomingPublic } from "@/lib/stories";
+import { getStoryForPreview, listUpcomingPublic } from "@/lib/stories";
 
 export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
   const upcoming = await listUpcomingPublic();
-  const next = upcoming[0];
+  // Owners can preview any story (drafts included) behind the door: /?preview=<slug>
+  const { preview } = await searchParams;
+  const previewStory = preview && /^[a-z0-9-]+$/.test(preview) && (await currentAdmin()) ? await getStoryForPreview(preview) : null;
+  const next = previewStory ?? upcoming[0];
 
   return (
     <>
-      <HomeHero featured={next} />
+      <DoorHero featured={next} preview={!!previewStory && previewStory.story.visibility !== "public"} />
+      <EveningGallery story={next?.story} />
 
       {/* ── Upcoming stories ── */}
       <section id="upcoming" aria-labelledby="upcoming-title" className="mx-auto max-w-5xl scroll-mt-6 px-5 pt-20 md:pt-28">

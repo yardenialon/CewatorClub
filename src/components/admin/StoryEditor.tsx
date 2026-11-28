@@ -258,7 +258,7 @@ export function StoryEditor({ initial }: { initial: StoryFormValues }) {
           rows={3}
           defaultValue={initial.menu_images.join("\n")}
           className="sm:col-span-2"
-          hint="קישור בכל שורה, עד 4. מוצגים בצדי התפריט במחשב ובין קבוצות המנות בנייד"
+          hint="שורה לכל צילום, עד 4, בפורמט: קישור | שם המנה שבצילום. הראשון מופיע גם בדף הבית"
         />
         <Input label="קישור לתשלום (Bit / PayBox)" name="payment_url" dir="ltr" defaultValue={initial.payment_url} error={e.payment_url} />
         <Input label="הנחיות תשלום" name="payment_note" defaultValue={initial.payment_note} hint="ריק = ״פרטי התשלום יישלחו בוואטסאפ״" />
